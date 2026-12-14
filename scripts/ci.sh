@@ -1,32 +1,44 @@
 #!/usr/bin/env bash
 set -euo pipefail
-
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
+export MISE_LOCKED=1 DAGGER_NO_NAG=1
 
-export PATH="$HOME/.local/bin:$PATH"
-mise trust -a >/dev/null 2>&1 || true
-mise install
-eval "$(mise env -s bash)"
+target=${PRE_COMMIT_TO_REF:-HEAD}
 
-# 문서 게이트 — 래퍼가 vendored 돼 있으면 DoD의 일부 (docs/code-style.md §4).
-if [ -f tools/doc-lint.sh ];  then bash tools/doc-lint.sh;  fi   # 마크다운 스타일(markdownlint)
-if [ -f tools/doc-check.sh ]; then bash tools/doc-check.sh; fi   # 링크 무결성
+repo=ssh://forgejo/kminchang/conventions.git
+rev=$(git show "$target:.pre-commit-config.yaml" | awk -v repo="$repo" '
+  $1 == "-" && $2 == "repo:" { selected = ($3 == repo) }
+  selected && $1 == "rev:" && !found { print $2; found=1 }
+') || exit 2
+if [[ ! $rev =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+  echo "CI: the target commit must pin the shared hooks to a release tag." >&2
+  exit 2
+fi
 
-export GOCACHE="${GOCACHE:-$(pwd)/.cache/go-build}"
-export GOFLAGS="${GOFLAGS:--buildvcs=false}"
-mkdir -p "$GOCACHE"
+if [[ ! -S ${SSH_AUTH_SOCK:-} ]]; then
+  echo "CI: an SSH agent socket is required to fetch the shared checks." >&2
+  exit 2
+fi
 
-go version
-
-modules=(
-  cli-kit
-  run-kit
-  tui-kit
-)
-
-for m in "${modules[@]}"; do
-  echo "== $m =="
-  ( cd "$m" && go build ./... && go vet ./... && go test ./... )
-done
-
-echo "tool-kit CI OK"
+cache="${XDG_CACHE_HOME:-$HOME/.cache}/conventions/ci"
+module="$cache/$rev"
+if [[ ! -f $module/ci/run.sh ]]; then
+  mkdir -p "$cache" || exit 2
+  lock="$module.lock"
+  (
+    if ! mkdir "$lock"; then
+      printf 'CI: cannot acquire module cache lock: %s\n' "$lock" >&2
+      echo 'CI: confirm the other run has ended before removing the lock directory.' >&2
+      exit 2
+    fi
+    trap 'rm -rf -- "$lock"' EXIT
+    trap 'exit 2' HUP INT TERM
+    if [[ ! -f $module/ci/run.sh ]]; then
+      [[ ! -e $module ]] || exit 2
+      git clone --depth 1 --branch "$rev" "$repo" "$lock/clone" || exit 2
+      [[ -f $lock/clone/ci/run.sh ]] || exit 2
+      mv "$lock/clone" "$module" || exit 2
+    fi
+  ) || exit 2
+fi
+exec mise exec -- bash "$module/ci/run.sh" --tools go,gitleaks "$@"

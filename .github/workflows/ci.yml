@@ -10,4 +10,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: jdx/mise-action@v2
-      - run: ./scripts/ci.sh
+        with:
+          install_args: --locked go
+      - run: ./scripts/test.sh

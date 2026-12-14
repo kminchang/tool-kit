@@ -1,0 +1,76 @@
+minimum_prek_version: "0.6.1"
+default_install_hook_types: [pre-commit, commit-msg, pre-push]
+repos:
+  - repo: builtin
+    hooks:
+      - id: deny-filename-pattern
+        name: Block secret filenames
+        args: ["-i", '^\.env($|\.)|\.(pem|key)$|^id_(rsa|ed25519)$']
+        stages: [pre-commit]
+      - id: check-added-large-files
+        args: ["--maxkb=5120", "--enforce-all"]
+        stages: [pre-commit]
+      - id: detect-private-key
+        stages: [pre-commit]
+      - id: deny-pattern
+        name: Block AI attribution footers
+        args:
+          [
+            "-i",
+            'co-authored-by:[[:space:]].*(claude|anthropic|gpt|copilot|gemini)|generated with \[?(claude|chatgpt|copilot)',
+          ]
+        stages: [commit-msg]
+  - repo: ssh://forgejo/kminchang/conventions.git
+    rev: v0.6.0
+    hooks:
+      # These agent entry points are symlinks to AGENTS.md.
+      - id: doc-fmt
+        exclude: '(^|/)(CLAUDE|GEMINI)\.md$'
+      - id: doc-lint
+        exclude: '(^|/)(CLAUDE|GEMINI)\.md$'
+      - id: doc-xref
+        exclude: '(^|/)(CLAUDE|GEMINI)\.md$'
+      - id: doc-spell
+        exclude: '(^|/)(CLAUDE|GEMINI)\.md$'
+      - id: doc-prose
+        exclude: '(^|/)(CLAUDE|GEMINI)\.md$'
+      - id: comment-lint
+      - id: doc-extlinks
+        exclude: '(^|/)(CLAUDE|GEMINI)\.md$'
+  - repo: local
+    hooks:
+      - id: gitleaks
+        name: Scan staged secrets
+        language: system
+        entry: mise exec -- gitleaks git --pre-commit --redact --staged --verbose
+        pass_filenames: false
+        always_run: true
+        stages: [pre-commit]
+      - id: committed
+        name: Check commit message
+        language: system
+        entry: mise exec -- committed --config committed.toml --commit-file
+        stages: [commit-msg]
+      - id: full-ci
+        name: Run full repository CI
+        language: system
+        entry: bash scripts/ci.sh
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]
+      - id: gitleaks-history
+        name: Scan committed secret history
+        language: system
+        entry: gitleaks git --redact --no-banner --log-opts=HEAD
+        pass_filenames: false
+        always_run: true
+        require_serial: true
+        stages: [manual]
+      - id: go-test
+        name: Build, vet, and test Go modules
+        language: system
+        entry: bash scripts/test.sh
+        pass_filenames: false
+        always_run: true
+        require_serial: true
+        stages: [manual]

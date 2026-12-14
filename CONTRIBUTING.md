@@ -12,15 +12,19 @@
 
 ## 시작하기
 
+Go 1.26을 사용한다. mise를 쓰는 경우 `mise install --locked go`로 잠긴 Go 버전을 설치한다.
+
 ```bash
-./scripts/ci.sh
+./scripts/test.sh
 ```
+
+GitHub Actions도 같은 스크립트를 실행한다. 관리자는 병합 전에 문서 검사를 포함한 전체 검사가 통과하는지 확인해야 한다.
 
 ## Definition of Done
 
 PR을 열기 전에 다음을 확인한다.
 
-- [ ] `./scripts/ci.sh`가 통과한다.
+- [ ] `./scripts/test.sh`가 통과한다.
 - [ ] public API, import path, CLI/TUI 사용법이 바뀌면 해당 module의 `README.md`와 `README.en.md`를 함께 갱신했다.
 - [ ] repo 운영 규칙이나 보안 신고 방식이 바뀌면 `CONTRIBUTING.md`/`CONTRIBUTING.en.md` 또는 `SECURITY.md`/`SECURITY.en.md`를 함께 갱신했다.
 - [ ] 새 동작에는 필요한 테스트나 검증 절차가 있다.
@@ -43,4 +47,4 @@ PR을 열기 전에 다음을 확인한다.
 
 - 각 module은 독립적으로 version pinning한다.
 - release tag는 Go multi-module 규칙에 맞춰 `<module>/vX.Y.Z` 형식을 사용한다.
-- tag는 `./scripts/ci.sh`를 통과한 commit에만 단다.
+- 관리자는 `./scripts/ci.sh`를 통과한 commit에만 tag를 단다.

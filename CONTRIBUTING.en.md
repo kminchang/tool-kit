@@ -14,15 +14,19 @@ This document defines the human-facing contribution rules for `tool-kit`. AI age
 
 ## Getting Started
 
+Use Go 1.26. With mise, install the pinned Go version using `mise install --locked go`.
+
 ```bash
-./scripts/ci.sh
+./scripts/test.sh
 ```
+
+GitHub Actions runs the same script. Maintainers must run the full checks, including documentation, and confirm they pass before merging.
 
 ## Definition of Done
 
 Before opening a PR, check:
 
-- [ ] `./scripts/ci.sh` passes.
+- [ ] `./scripts/test.sh` passes.
 - [ ] Public API, import path, or CLI/TUI usage changes update the relevant module `README.md` and `README.en.md`.
 - [ ] Repo operation or security reporting changes update `CONTRIBUTING.md`/`CONTRIBUTING.en.md` or `SECURITY.md`/`SECURITY.en.md`.
 - [ ] New behavior has appropriate tests or verification steps.
@@ -45,4 +49,4 @@ Before opening a PR, check:
 
 - Each module is versioned independently.
 - Release tags use the Go multi-module format `<module>/vX.Y.Z`.
-- Tags are created only on commits that pass `./scripts/ci.sh`.
+- Maintainers tag only commits that pass `./scripts/ci.sh`.

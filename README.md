@@ -31,9 +31,13 @@ go get github.com/kminchang/tool-kit/tui-kit@v0.3.0
 
 ## Development
 
+Go 1.26을 사용한다. mise를 쓰는 경우 `mise install --locked go`로 잠긴 Go 버전을 설치한다.
+
 ```sh
-./scripts/ci.sh
+./scripts/test.sh
 ```
+
+GitHub Actions도 같은 스크립트를 실행한다. 관리자는 병합 전에 문서 검사를 포함한 전체 검사를 실행한다.
 
 기여 절차는 [CONTRIBUTING.md](CONTRIBUTING.md), 보안 신고는 [SECURITY.md](SECURITY.md)를 따른다.
 
@@ -64,7 +68,7 @@ staging 후보가 필요하면 `tui-kit/v0.2.0-rc.1`처럼 rc tag를 사용하�
 
 ## Requirements
 
-- Build: Go 1.26, mise
+- Build: Go 1.26
 - Runtime: 없음. 각 module은 소비 tool에 정적으로 링크된다.
 
 ## License

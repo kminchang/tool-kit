@@ -13,13 +13,24 @@ Go 1.26 multi-module repo for shared CLI/TUI building blocks:
 
 ## Commands
 
+Run the Go checks in a fresh clone with Go 1.26 on PATH. With mise, install Go using `mise install --locked go`.
+
 ```bash
-./scripts/ci.sh
+./scripts/test.sh
 ```
+
+Maintainers run `./scripts/setup.sh` once to install the pinned tools and connect the tracked Git hooks.
+An independent clone can run the Go checks without access to the hook repository.
+The full checks require a matching Dagger engine and an SSH agent with read access to the shared hook repository.
+
+Run `./scripts/ci.sh` to check the committed tree.
+To check working tree changes, stage new files with `git add` first, then run `mise exec -- prek run --all-files --stage manual`.
+
+The [pre-commit](docs/hooks/pre-commit.md), [commit-msg](docs/hooks/commit-msg.md), and [pre-push](docs/hooks/pre-push.md) docs describe when each check runs.
 
 **Definition of Done: before finishing**
 
-- [ ] `./scripts/ci.sh` passes.
+- [ ] `./scripts/test.sh` passes. Maintainers must also run `./scripts/ci.sh` and confirm it passes before merging.
 - [ ] Public API changes are reflected in the relevant module `README.md` and `README.en.md`.
 - [ ] Module paths and tag examples remain aligned with `github.com/kminchang/tool-kit/<kit>`.
 - [ ] `AGENTS.md` still matches the actual structure, commands, and testing approach.
@@ -44,7 +55,7 @@ Root files:
 - `SECURITY.en.md`: English security reporting policy translation.
 - `LICENSE`: MIT license.
 - `go.work`: local multi-module development workspace.
-- `mise.toml`: tool versions.
+- `mise.toml` and `mise.lock`: tool requirements and resolved versions.
 - `.gitattributes`: line-ending and binary normalization.
 
 ## Code Style
@@ -68,11 +79,10 @@ type Runner interface {
 
 ## Testing
 
-- Test command: `./scripts/ci.sh`.
 - Each module keeps unit tests beside its package.
 - Use fake runners for process execution behavior.
 - Tests must not require device, emulator, network service, or host-specific state.
-- The GitHub Actions workflow is a thin trigger for `./scripts/ci.sh`; keep CI logic in the script.
+- GitHub Actions runs `./scripts/test.sh` in the `ci` job. Keep the Go checks in that script so the workflow and the full local checks use the same commands.
 
 ## Git Workflow
 
@@ -87,7 +97,7 @@ Use GitHub-flow, Conventional Commits, squash merge by default, and SemVer modul
 - PR merge default: squash merge.
 - Rebase personal work branches on the latest `main`. Don't rewrite shared branch history.
 - GitHub repo settings: default branch `main`, squash merge enabled by default, delete head branches after merge.
-- Branch protection: no direct push or force push to `main`; required check is `./scripts/ci.sh`.
+- Branch protection: no direct push or force push to `main`; the required GitHub Actions check is `ci`.
 - Module tags: `cli-kit/vX.Y.Z`, `run-kit/vX.Y.Z`, `tui-kit/vX.Y.Z`.
 - Release candidates: `<module>/vX.Y.Z-rc.N`; final release tags the same commit as `<module>/vX.Y.Z`.
 - Backports, if ever needed, use `cherry-pick -x` onto a maintenance branch.
@@ -97,7 +107,7 @@ Use GitHub-flow, Conventional Commits, squash merge by default, and SemVer modul
 
 - **Always:** keep public API docs and tests aligned with code changes.
 - **Always:** keep root and module README translations aligned when public behavior changes.
-- **Always:** keep `scripts/ci.sh` as the single local and CI verification gate.
+- **Always:** keep the full check list in `.pre-commit-config.yaml`. Run it through `scripts/ci.sh` before merging.
 - **Ask first:** module path changes, dependency upgrades, toolchain pin changes, file or directory moves.
 - **Ask first:** repo initialization, commit, push, tag publishing, or release publishing.
 - **Never:** commit secrets, `.env` values, generated build caches, or machine-local state.

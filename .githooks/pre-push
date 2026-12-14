@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+while read -r local_ref local_oid _; do
+  [[ $local_ref == '(delete)' ]] && continue
+  PRE_COMMIT_TO_REF="$local_oid" mise exec -- prek run --stage pre-push --all-files </dev/null
+done
