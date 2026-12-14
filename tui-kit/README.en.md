@@ -2,7 +2,7 @@
 
 > Source: README.md (ko).
 
-Shared **TUI components** for Go + Bubble Tea tools. It wraps Bubble Tea types and execution helpers, provides a common theme, fixed status glyphs (`▶ ✓ ⚠ ✗`), and reusable screen/model primitives.
+Shared **TUI components** for Go + Bubble Tea tools. It wraps Bubble Tea types and execution helpers, provides a common theme, fixed status symbols (`▶ ✓ ⚠ ✗`), and reusable screen/model primitives.
 
 Versioning uses the `VERSION` file and module tags.
 

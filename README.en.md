@@ -13,7 +13,7 @@ Shared Go modules for building small operational CLI/TUI tools.
   and typed events shared by CLI, TUI, and JSON output.
 - `tui-kit`: Bubble Tea/Bubbles-based TUI helpers, including type aliases, runners, theme, screen frame, component adapters, key helpers, and reusable models.
 
-## Import Paths
+## Import paths
 
 ```go
 import (
