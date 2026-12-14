@@ -15,4 +15,4 @@
 - [ ] 제목이 Conventional Commit 형식 (`type(scope): summary`)
 - [ ] 빌드/테스트·`vet` 통과
 - [ ] 호환 깨짐 시 `!` 또는 `BREAKING CHANGE:` 표기
-- [ ] 문서/README 갱신 (필요 시)
+- [ ] 문서/README 갱신(필요 시)

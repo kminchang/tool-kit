@@ -6,22 +6,22 @@ Injectable process runner module for Go tools. Production code uses `ExecRunner`
 
 ## API
 
-- `runkit.CommandSpec` — working directory, command, arguments, and optional environment
-- `runkit.Task` — one user action backed by a single command, a command sequence, or a Go stream function. `Description` is the one-line menu text; `Detail` is for TUI/CLI detail help.
-- `runkit.Runner` — `Run`, `Stream`
-- `runkit.ExecRunner` — default `os/exec` implementation
-- `runkit.Event`, `EventStatus` — renderer-independent lifecycle events shared by CLI, TUI, and JSON output
-- `runkit.EventSchemaVersion`, `EventJSONSchema` — required schema version and embedded JSON Schema
-- `runkit.EventLine`, `DiagnosticLine`, `Line.DisplayText` — consistent display for typed events and child
+- `runkit.CommandSpec`: working directory, command, arguments, and optional environment
+- `runkit.Task`: one user action backed by a single command, a command sequence, or a Go stream function. `Description` is the one-line menu text; `Detail` is for TUI/CLI detail help.
+- `runkit.Runner`: `Run`, `Stream`
+- `runkit.ExecRunner`: default `os/exec` implementation
+- `runkit.Event`, `EventStatus`: renderer-independent lifecycle events shared by CLI, TUI, and JSON output
+- `runkit.EventSchemaVersion`, `EventJSONSchema`: required schema version and embedded JSON Schema
+- `runkit.EventLine`, `DiagnosticLine`, `Line.DisplayText`: consistent display for typed events and child
   diagnostics that retain source and phase
-- `runkit.WriteEventJSON` — validate and write a newline-delimited JSON event
-- `runkit.MergeEnv(map[string]string)` — merge overrides into the current environment
-- `runkit.StreamTo(ctx, runner, spec, writer)` — stream command output to a writer
-- `runkit.StreamLines(ctx, runner, spec)` — convert command output into a line channel for TUI tail screens
-- `runkit.TaskSpecs`, `TaskWithArgs`, `RunTask`, `StreamTaskTo`, `StreamTaskLines` — task sequence execution and streaming
-- `runkit.StreamTaskLinesWithFormatter(ctx, runner, task, formatter)` — stream task output while formatting/redacting the `$ command...` line shown in TUI tails
-- `runkit.CommandLine(spec)` — display command line rendering
-- `runkit.RedactCommandLine(spec, sensitiveFlags...)` — mask the argument after flags such as `--password value` in display command lines
+- `runkit.WriteEventJSON`: validate and write a newline-delimited JSON event
+- `runkit.MergeEnv(map[string]string)`: merge overrides into the current environment
+- `runkit.StreamTo(ctx, runner, spec, writer)`: stream command output to a writer
+- `runkit.StreamLines(ctx, runner, spec)`: convert command output into a line channel for TUI tail screens
+- `runkit.TaskSpecs`, `TaskWithArgs`, `RunTask`, `StreamTaskTo`, `StreamTaskLines`: task sequence execution and streaming
+- `runkit.StreamTaskLinesWithFormatter(ctx, runner, task, formatter)`: stream task output while formatting/redacting the `$ command...` line shown in TUI tails
+- `runkit.CommandLine(spec)`: display command line rendering
+- `runkit.RedactCommandLine(spec, sensitiveFlags...)`: mask the argument after flags such as `--password value` in display command lines
 
 ## Usage
 
@@ -89,7 +89,7 @@ Statuses are limited to `planned`, `running`, `passed`, `failed`, `skipped`, and
 failed events require a stable `ErrorCode`. Progress uses `Progress` with current,
 total, and unit together so the denominator is explicit. `SchemaVersion` must
 equal the current `EventSchemaVersion`; missing and unsupported versions fail.
-Renderers own status icons, colors, and spinners; they do not belong in `Message`.
+Renderers own status icons, colors, and spinners. Don't put them in `Message`.
 
 Use a formatter when the displayed command line may include secret arguments.
 

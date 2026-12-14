@@ -6,19 +6,19 @@ Shared **CLI components** for Go + Cobra tools. It provides common root command 
 
 ## API
 
-- `clikit.NewRoot(opts clikit.RootOptions) *clikit.Command` — creates a common root command
-- `clikit.NewCommand(opts clikit.CommandOptions) *clikit.Command` — creates a common subcommand
-- `clikit.Action` — action command definition with `key`, `description`, `detail`, `aliases`, and `RunE`/`RunArgsE`
-- `clikit.VersionInfo` — tool/version/commit/build date metadata for `--version` and `version`
-- `clikit.CompletionCommand()` — `completion [bash|zsh|fish|powershell]` command
-- `clikit.EnumCompletion(...)` — enum flag completion helper
-- `clikit.NoFileCompletion(fn)` — dynamic candidates with file completion disabled
-- `clikit.MustRegisterFlagCompletion(cmd, name, fn)` — fail fast on completion registration errors
-- `clikit.RequireExactlyOne(map[string]string)` — mutually exclusive flag value validation
-- `clikit.NoArgs`, `ExactArgs`, `RangeArgs`, `ArbitraryArgs` — re-exported Cobra args helpers
-- `Action.Args`, `Action.DisableFlagParsing` — pass-through commands for forwarding flags/args to downstream runners or domain commands
-- `clikit.ChangedFlags(cmd)` — changed flag set for config merging
-- `clikit.Execute(root)` — common error output and exit handling
+- `clikit.NewRoot(opts clikit.RootOptions) *clikit.Command`: creates a common root command
+- `clikit.NewCommand(opts clikit.CommandOptions) *clikit.Command`: creates a common subcommand
+- `clikit.Action`: action command definition with `key`, `description`, `detail`, `aliases`, and `RunE`/`RunArgsE`
+- `clikit.VersionInfo`: tool/version/commit/build date metadata for `--version` and `version`
+- `clikit.CompletionCommand()`: `completion [bash|zsh|fish|powershell]` command
+- `clikit.EnumCompletion(...)`: enum flag completion helper
+- `clikit.NoFileCompletion(fn)`: dynamic candidates without file completion
+- `clikit.MustRegisterFlagCompletion(cmd, name, fn)`: fail fast on completion registration errors
+- `clikit.RequireExactlyOne(map[string]string)`: mutually exclusive flag value validation
+- `clikit.NoArgs`, `ExactArgs`, `RangeArgs`, `ArbitraryArgs`: re-exported Cobra args helpers
+- `Action.Args`, `Action.DisableFlagParsing`: pass-through commands for forwarding flags/args to downstream runners or domain commands
+- `clikit.ChangedFlags(cmd)`: changed flag set for config merging
+- `clikit.Execute(root)`: common error output and exit handling
 
 ## Usage
 

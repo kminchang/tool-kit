@@ -17,7 +17,7 @@ Go 1.26 multi-module repo for shared CLI/TUI building blocks:
 ./scripts/ci.sh
 ```
 
-**Definition of Done — before finishing**
+**Definition of Done: before finishing**
 
 - [ ] `./scripts/ci.sh` passes.
 - [ ] Public API changes are reflected in the relevant module `README.md` and `README.en.md`.
@@ -62,9 +62,9 @@ type Runner interface {
 - Keep command execution behind `run-kit.Runner` when behavior needs tests.
 - Use English for code identifiers, package docs, CLI-facing API names, and commit messages.
 - Keep README source in Korean and maintain `README.en.md` for public surface docs.
-- Comments: default to none — first remove the need with a better name, an extraction, or a type; comment only the leftover *why* (intent, invariant, hazard, rejected alternative, non-obvious constraint). Never restate code, narrate steps ("now validate X"), leave commented-out code, or add section banners. Safety-critical invariants (security, concurrency, external-bug workarounds) MUST be commented. Write code comments in English.
-- Public API uses the language's doc-comment (docstring/JSDoc/Go doc) for the caller contract; inline comments carry the *why* for maintainers.
-- Do not put external tracker IDs, issue numbers, or ADR IDs in code comments. Put the reason inline; traceability belongs in commits, PRs, and docs.
+- Comments: default to none. First remove the need for a comment with a better name, an extraction, or a type. Use comments only to explain the remaining _why_ (intent, invariant, hazard, rejected alternative, non-obvious constraint). Never restate code, narrate steps ("now validate X"), leave commented-out code, or add section banners. Safety-critical invariants (security, concurrency, external-bug workarounds) MUST be commented. Write code comments in English.
+- Public API uses the language's doc-comment (docstring/JSDoc/Go doc) for the caller contract; inline comments carry the _why_ for maintainers.
+- Don't put external tracker IDs, issue numbers, or ADR IDs in code comments. Put the reason inline; traceability belongs in commits, PRs, and docs.
 
 ## Testing
 
@@ -79,13 +79,13 @@ type Runner interface {
 Use GitHub-flow, Conventional Commits, squash merge by default, and SemVer module tags.
 
 - Default branch: `main`.
-- **MUST: never edit or commit directly on `main`.** Create a `<type>/<summary>` work branch (`git switch -c <type>/<summary>`) before the first change, then land it via PR (squash). This binds every agent; it is not advisory. If you are already on `main` with uncommitted changes, branch first — `git switch -c` carries the working changes onto the new branch.
+- **MUST: never edit or commit directly on `main`.** Create a `<type>/<summary>` work branch (`git switch -c <type>/<summary>`) before the first change, then land it via PR (squash). Every agent must follow this rule. If you are already on `main` with uncommitted changes, branch first. `git switch -c` carries the working changes onto the new branch.
 - Work branches: `<type>/<issue#>-<kebab-summary>`; issue number may be omitted.
 - Commit format: `<type>(<scope>): <subject>`.
 - Types: `feat fix docs refactor test chore build ci perf style revert`.
 - Breaking changes: `feat!:` or `BREAKING CHANGE:`.
 - PR merge default: squash merge.
-- Rebase personal work branches on latest `main`; do not rewrite shared branch history.
+- Rebase personal work branches on the latest `main`. Don't rewrite shared branch history.
 - GitHub repo settings: default branch `main`, squash merge enabled by default, delete head branches after merge.
 - Branch protection: no direct push or force push to `main`; required check is `./scripts/ci.sh`.
 - Module tags: `cli-kit/vX.Y.Z`, `run-kit/vX.Y.Z`, `tui-kit/vX.Y.Z`.
