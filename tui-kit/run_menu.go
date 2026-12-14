@@ -120,8 +120,7 @@ func (m RunMenuModel) Update(msg Msg) (Model, Cmd) {
 	case WindowSizeMsg:
 		m.Width = msg.Width
 		m.Height = msg.Height
-		// 로그 본문에 실제로 쓸 수 있는 줄 수. 프레임이 먹는 만큼 빼고,
-		// 스크롤 위치 안내 한 줄을 위해 하나 더 남긴다.
+		// Reserve an extra row for the scroll position indicator.
 		if body := msg.Height - ChromeHeight - 1; body > 0 {
 			m.Tail.Height = body
 		}
@@ -176,8 +175,7 @@ func (m RunMenuModel) Update(msg Msg) (Model, Cmd) {
 			if IsQuitKey(key) {
 				return m, QuitCmd()
 			}
-			// 스크롤 키는 화면을 닫지 않고 소비한다. 되짚어 보려고 위를 눌렀는데
-			// 로그가 닫히면 볼 방법 자체가 없어진다.
+			// Keep the log open when the user scrolls back to read earlier output.
 			if next, ok := scrollTail(m.Tail, key); ok {
 				m.Tail = next
 				return m, nil
@@ -321,8 +319,7 @@ func waitRunMenuLine(lines <-chan runkit.Line) Cmd {
 	}
 }
 
-// scrollTail 은 로그 스크롤 키를 처리한다. 처리했으면 두 번째 값이 true 이고,
-// 호출자는 화면을 닫지 말아야 한다.
+// When scrollTail consumes a key, the caller must leave the log view open.
 func scrollTail(tail TailModel, key string) (TailModel, bool) {
 	page := tail.Height
 	if page <= 1 {
