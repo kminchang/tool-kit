@@ -20,6 +20,8 @@ Use Go 1.26. With mise, install the pinned Go version using `mise install --lock
 ./scripts/test.sh
 ```
 
+`./scripts/setup.sh` is for maintainers. External contributors only need to run `./scripts/test.sh`.
+
 GitHub Actions runs the same script. Maintainers must run the full checks, including documentation, and confirm they pass before merging.
 
 ## Definition of Done

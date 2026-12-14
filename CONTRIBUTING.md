@@ -18,6 +18,8 @@ Go 1.26을 사용한다. mise를 쓰는 경우 `mise install --locked go`로 잠
 ./scripts/test.sh
 ```
 
+`./scripts/setup.sh`는 관리자용이다. 외부 기여자는 Go 검사를 위해 `./scripts/test.sh`만 실행한다.
+
 GitHub Actions도 같은 스크립트를 실행한다. 관리자는 병합 전에 문서 검사를 포함한 전체 검사가 통과하는지 확인해야 한다.
 
 ## Definition of Done

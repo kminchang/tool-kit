@@ -41,7 +41,10 @@ The [pre-commit](docs/hooks/pre-commit.md), [commit-msg](docs/hooks/commit-msg.m
 cli-kit/      # module github.com/kminchang/tool-kit/cli-kit
 run-kit/      # module github.com/kminchang/tool-kit/run-kit
 tui-kit/      # module github.com/kminchang/tool-kit/tui-kit
-scripts/      # repo-local verification scripts
+scripts/      # setup and verification scripts
+  test.sh     # build, vet, and test each Go module
+docs/         # Git hook documentation
+.githooks/    # tracked Git hook entry points
 .github/      # PR, issue, and CI configuration
 ```
 
@@ -57,6 +60,9 @@ Root files:
 - `go.work`: local multi-module development workspace.
 - `mise.toml` and `mise.lock`: tool requirements and resolved versions.
 - `.gitattributes`: line-ending and binary normalization.
+- `.pre-commit-config.yaml`: check list and hook stages.
+- `committed.toml`: commit message rules.
+- `.markdownlint-cli2.jsonc`: project Markdown lint settings.
 
 ## Code Style
 
