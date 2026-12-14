@@ -177,8 +177,9 @@ func (m TailModel) Append(line string) TailModel {
 	if following {
 		return m
 	}
-	// As the bottom moves down, keep the same line in view until it is
-	// discarded. Then anchor the view at the oldest retained line.
+	// Appending moves the bottom one line away from the current view, even
+	// when trimming the oldest line keeps the buffer length unchanged.
+	// If the viewed line was discarded, anchor at the oldest retained line.
 	m.Offset++
 	if top := m.maxOffset(); m.Offset > top {
 		m.Offset = top
@@ -400,9 +401,10 @@ func (m FormModel) Values() map[string]string {
 	return values
 }
 
-// HandleKey handles form navigation and editing. When submitted is true,
-// the caller can read the form values and advance. When handled is false,
-// the caller can handle screen-specific keys such as cancel or quit.
+// HandleKey handles form navigation and editing. A true submitted result
+// means Enter was pressed and the caller can read the form values and advance.
+// Callers must handle screen-specific keys such as cancel or quit only when
+// handled is false.
 //
 // Sharing these bindings keeps form controls consistent across screens.
 func (m FormModel) HandleKey(key string) (next FormModel, submitted bool, handled bool) {
@@ -418,6 +420,8 @@ func (m FormModel) HandleKey(key string) (next FormModel, submitted bool, handle
 	case key == "enter":
 		return m, true, true
 	}
+	// Editing and cancellation can vary by screen. Leave unrecognized keys
+	// to the caller so it can handle them without processing form keys twice.
 	return m, false, false
 }
 
