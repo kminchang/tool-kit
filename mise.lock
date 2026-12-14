@@ -35,17 +35,6 @@ url = "https://dl.google.com/go/go1.26.3.darwin-amd64.tar.gz"
 checksum = "sha256:20d2ceafb4ed41b96b879010927b28bc92a5be57a7c1801ce365a9ca51d3224a"
 url = "https://dl.google.com/go/go1.26.3.windows-amd64.zip"
 
-[[tools.committed]]
-version = "1.1.12"
-backend = "aqua:crate-ci/committed"
-specifiers = ["1.1.12"]
-
-[tools.committed."platforms.linux-x64"]
-checksum = "sha256:9a860b0a557bc842df663ce923213ff36f077ae2783f8db3123738823279387f"
-checksum_source = "mise-versions"
-url = "https://github.com/crate-ci/committed/releases/download/v1.1.12/committed-v1.1.12-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/crate-ci/committed/releases/assets/711174652"
-
 [[tools.dagger]]
 version = "0.21.12"
 backend = "aqua:dagger/dagger"
@@ -55,17 +44,6 @@ specifiers = ["0.21.12"]
 checksum = "sha256:1c8a2949b461c488506e5e668d6e3a0ff3b90ad588fb151f9a8fe77845bc9d7f"
 url = "https://github.com/dagger/dagger/releases/download/v0.21.12/dagger_v0.21.12_linux_amd64.tar.gz"
 url_api = "https://api.github.com/repos/dagger/dagger/releases/assets/760665348"
-
-[[tools.gitleaks]]
-version = "8.30.1"
-backend = "aqua:gitleaks/gitleaks"
-specifiers = ["8.30.1"]
-
-[tools.gitleaks."platforms.linux-x64"]
-checksum = "sha256:551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
-checksum_source = "mise-versions"
-url = "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz"
-url_api = "https://api.github.com/repos/gitleaks/gitleaks/releases/assets/378332058"
 
 [[tools.prek]]
 version = "0.6.1"

@@ -37,7 +37,7 @@ Go 1.26을 사용한다. mise를 쓰는 경우 `mise install --locked go`로 잠
 ./scripts/test.sh
 ```
 
-GitHub Actions도 같은 스크립트를 실행한다. 관리자는 병합 전에 문서 검사를 포함한 전체 검사를 실행한다.
+GitHub Actions도 같은 스크립트를 실행한다. 관리자는 병합 전에 공용 저장소 검사를 포함한 전체 검사 `./scripts/ci.sh`를 실행한다.
 
 기여 절차는 [CONTRIBUTING.md](CONTRIBUTING.md), 보안 신고는 [SECURITY.md](SECURITY.md)를 따른다.
 

@@ -20,6 +20,11 @@ if [[ ! -S ${SSH_AUTH_SOCK:-} ]]; then
   exit 2
 fi
 
+if ! git fetch --quiet origin +refs/heads/main:refs/remotes/origin/main; then
+  printf 'CI: could not refresh origin/main for pr-scope.\n' >&2
+  exit 2
+fi
+
 cache="${XDG_CACHE_HOME:-$HOME/.cache}/conventions/ci"
 module="$cache/$rev"
 if [[ ! -f $module/ci/run.sh ]]; then
@@ -41,4 +46,4 @@ if [[ ! -f $module/ci/run.sh ]]; then
     fi
   ) || exit 2
 fi
-exec mise exec -- bash "$module/ci/run.sh" --tools go,gitleaks "$@"
+exec mise exec -- bash "$module/ci/run.sh" --tools go "$@"

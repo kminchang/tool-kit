@@ -23,7 +23,8 @@ Maintainers run `./scripts/setup.sh` once to install the pinned tools and connec
 An independent clone can run the Go checks without access to the hook repository.
 The full checks require a matching Dagger engine and an SSH agent with read access to the shared hook repository.
 
-Run `./scripts/ci.sh` to check the committed tree.
+Run `./scripts/ci.sh` to check the committed tree. The script refreshes `origin/main` for the shared PR scope check.
+The shared hooks also enforce root document names, the root English README, commit messages, and secret checks.
 To check working tree changes, stage new files with `git add` first, then run `mise exec -- prek run --all-files --stage manual`.
 
 The [pre-commit](docs/hooks/pre-commit.md), [commit-msg](docs/hooks/commit-msg.md), and [pre-push](docs/hooks/pre-push.md) docs describe when each check runs.
@@ -61,7 +62,6 @@ Root files:
 - `mise.toml` and `mise.lock`: tool requirements and resolved versions.
 - `.gitattributes`: line-ending and binary normalization.
 - `.pre-commit-config.yaml`: check list and hook stages.
-- `committed.toml`: commit message rules.
 - `.markdownlint-cli2.jsonc`: project Markdown lint settings.
 
 ## Code Style
