@@ -8,7 +8,7 @@ This document defines the human-facing contribution rules for `tool-kit`. AI age
 
 ## Development Flow
 
-- Use GitHub-flow. Do not push directly to `main`; create PRs from short-lived work branches.
+- Use GitHub-flow. Don't push directly to `main`. Create PRs from short-lived work branches.
 - PR titles and commit messages follow Conventional Commits: `<type>(<scope>): <subject>`.
 - Squash merge is the default merge strategy.
 
@@ -33,13 +33,13 @@ Before opening a PR, check:
 - When a consuming tool needs direct Bubble Tea/Bubbles usage, first consider whether it belongs in `tui-kit` as an adapter or reusable model.
 - Put external process execution behind the testable `run-kit.Runner` boundary.
 - Keep public APIs small and explicit.
-- Comments should explain why, invariants, or hazards that the code cannot express by itself.
+- Comments should explain why, invariants, or hazards that the code can't express by itself.
 
 ## Issues And PRs
 
 - Use the forms under `.github/ISSUE_TEMPLATE/` for bugs, feature requests, tasks, and questions.
 - Follow `.github/pull_request_template.md` for PR descriptions.
-- Do not report security vulnerabilities in public issues or PRs. Follow `SECURITY.md`.
+- Don't report security vulnerabilities in public issues or PRs. Follow `SECURITY.md`.
 
 ## Releases
 
