@@ -39,7 +39,7 @@ Use Go 1.26. With mise, install the pinned Go version using `mise install --lock
 ./scripts/test.sh
 ```
 
-GitHub Actions runs the same script. Maintainers run the full checks, including documentation, before merging.
+GitHub Actions runs the same script. Before merging, maintainers run `./scripts/ci.sh`, which includes the shared repository checks.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution rules and [SECURITY.md](SECURITY.md) for vulnerability reporting.
 

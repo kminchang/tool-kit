@@ -3,5 +3,3 @@
 go = "1.26"
 prek = "0.6.1"
 dagger = "0.21.12"
-gitleaks = "8.30.1"
-committed = "1.1.12"

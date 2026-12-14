@@ -12,16 +12,8 @@ repos:
         stages: [pre-commit]
       - id: detect-private-key
         stages: [pre-commit]
-      - id: deny-pattern
-        name: Block AI attribution footers
-        args:
-          [
-            "-i",
-            'co-authored-by:[[:space:]].*(claude|anthropic|gpt|copilot|gemini)|generated with \[?(claude|chatgpt|copilot)',
-          ]
-        stages: [commit-msg]
   - repo: ssh://forgejo/kminchang/conventions.git
-    rev: v0.6.0
+    rev: v0.8.0
     hooks:
       # These agent entry points are symlinks to AGENTS.md.
       - id: doc-fmt
@@ -37,20 +29,16 @@ repos:
       - id: comment-lint
       - id: doc-extlinks
         exclude: '(^|/)(CLAUDE|GEMINI)\.md$'
+      - id: repo-root-docs
+      - id: repo-readme-translation
+      - id: commit-ai-footer
+      - id: commit-format
+      - id: secret-staged
+      - id: secret-history
+      - id: pr-scope
+        args: [--base, origin/main, --shared, README.md, --shared, README.en.md, --shared, AGENTS.md]
   - repo: local
     hooks:
-      - id: gitleaks
-        name: Scan staged secrets
-        language: system
-        entry: mise exec -- gitleaks git --pre-commit --redact --staged --verbose
-        pass_filenames: false
-        always_run: true
-        stages: [pre-commit]
-      - id: committed
-        name: Check commit message
-        language: system
-        entry: mise exec -- committed --config committed.toml --commit-file
-        stages: [commit-msg]
       - id: full-ci
         name: Run full repository CI
         language: system
@@ -58,14 +46,6 @@ repos:
         pass_filenames: false
         always_run: true
         stages: [pre-push]
-      - id: gitleaks-history
-        name: Scan committed secret history
-        language: system
-        entry: gitleaks git --redact --no-banner --log-opts=HEAD
-        pass_filenames: false
-        always_run: true
-        require_serial: true
-        stages: [manual]
       - id: go-test
         name: Build, vet, and test Go modules
         language: system
