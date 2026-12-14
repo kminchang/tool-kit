@@ -11,7 +11,7 @@
   CLI/TUI/JSON 공통 typed event를 담당한다.
 - `tui-kit`: Bubble Tea/Bubbles 기반 TUI 공통부. Bubble Tea 타입 alias, 실행기, 테마, 화면 프레임, component adapter, key helper, reusable model을 담당한다.
 
-## Import Paths
+## Import paths
 
 ```go
 import (

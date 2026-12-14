@@ -1,4 +1,4 @@
-# Security Policy
+# Security policy
 
 [한국어](SECURITY.md) · [English](SECURITY.en.md)
 
@@ -34,7 +34,7 @@ Not explicitly supported:
 - Consumer tool code or operating environment issues
 - Local misconfiguration, exposed personal secrets, or issues in the user's own operating environment
 
-## Response Expectations
+## Response expectations
 
 - The maintainer will acknowledge reports as soon as practical.
 - Reproducibility and impact are checked before choosing a fix path.
@@ -42,7 +42,7 @@ Not explicitly supported:
 
 Response times aren't guaranteed. Avoid public disclosure before coordination.
 
-## Secret Handling
+## Secret handling
 
 - Don't paste tokens, keys, real `.env` values, or private endpoints directly into the report.
 - If a secret has already been exposed, revoke it immediately and replace it with a new value.
