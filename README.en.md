@@ -33,9 +33,13 @@ go get github.com/kminchang/tool-kit/tui-kit@v0.3.0
 
 ## Development
 
+Use Go 1.26. With mise, install the pinned Go version using `mise install --locked go`.
+
 ```sh
-./scripts/ci.sh
+./scripts/test.sh
 ```
+
+GitHub Actions runs the same script. Maintainers run the full checks, including documentation, before merging.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution rules and [SECURITY.md](SECURITY.md) for vulnerability reporting.
 
@@ -66,7 +70,7 @@ Use rc tags for staging candidates, such as `tui-kit/v0.2.0-rc.1`, then tag the 
 
 ## Requirements
 
-- Build: Go 1.26, mise
+- Build: Go 1.26
 - Runtime: none. Modules are statically linked into consuming tools.
 
 ## License
