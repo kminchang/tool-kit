@@ -9,7 +9,7 @@ import (
 	"github.com/charmbracelet/lipgloss"
 )
 
-// 상태 글리프 고정셋. 다른 이모지는 쓰지 않는다.
+// Use these glyphs consistently across screens.
 const (
 	GlyphStep = "▶"
 	GlyphOK   = "✓"
@@ -26,15 +26,14 @@ const (
 	HelpEnterEscQuit     = "enter select · esc back · q quit"
 	HelpEnterOpenEscQuit = "enter open · esc back · q quit"
 	HelpAnyHomeQuit      = "any key home · q quit"
-	// 로그 화면은 스크롤 키를 소비하므로 복귀 키를 명시해야 한다.
+	// The log view consumes scroll keys, so the help must name the key that returns home.
 	HelpTailScrollQuit = "↑/↓ scroll · pgup/pgdn page · home/end jump · esc home · q quit"
 )
 
-// ChromeHeight 는 Screen 프레임(테두리+제목+구분선+여백+푸터)이 쓰는 세로 줄 수.
-// 본문(리스트 등) 높이 계산에 쓴다.
+// ChromeHeight is the number of rows reserved for the screen frame, title, rule,
+// spacing, and footer when calculating the available body height.
 const ChromeHeight = 7
 
-// 팔레트.
 var (
 	ColorAccent = lipgloss.Color("12")
 	ColorOK     = lipgloss.Color("10")
@@ -42,7 +41,6 @@ var (
 	ColorMuted  = lipgloss.Color("8")
 )
 
-// 공통 스타일.
 var (
 	Frame = lipgloss.NewStyle().
 		Border(lipgloss.RoundedBorder()).
@@ -58,13 +56,13 @@ var (
 	OK     = lipgloss.NewStyle().Foreground(ColorOK)
 )
 
-// Screen 은 모든 화면 공통 레이아웃: 제목 + 구분선 + 본문 + [푸터]를 둥근 테두리로 감싼다.
-// 구분선이 가장 넓은 줄이 되어 프레임 폭을 결정하고 나머지가 정렬된다.
+// Screen wraps the title, rule, body, and optional footer in a rounded frame.
+// The rule sets the frame width so the other rows align.
 func Screen(width int, title, body, footer string) string {
 	if width < 24 {
 		width = 24
 	}
-	inner := width - 4 // 테두리(2) + 좌우 패딩(2)
+	inner := width - 4 // Reserve one border column and one padding column on each side.
 	parts := []string{
 		Title.Render(title),
 		Rule.Render(strings.Repeat("─", inner)),
@@ -170,8 +168,7 @@ func TextScreen(width int, title, body, status, help string) string {
 
 // TailScreen renders streaming tail-style lines, keeping only the last max lines.
 //
-// Deprecated: 스크롤 위치를 표현할 수 없다. 되짚어 볼 수 있는 로그에는
-// TailWindowScreen 을 쓴다.
+// Deprecated: Use TailWindowScreen for scrollable logs that need to show the scroll position.
 func TailScreen(width int, title string, lines []string, empty, status, help string, max int) string {
 	body := strings.Join(lines, "\n")
 	if body == "" {
@@ -180,11 +177,8 @@ func TailScreen(width int, title string, lines []string, empty, status, help str
 	return TextScreen(width, title, TrimLines(body, max), status, help)
 }
 
-// TailWindowScreen 은 이미 잘라낸 창(visible)만 그리고, 아래에 남은 줄이 있으면
-// 그 수를 알린다.
-//
-// 바닥에 붙어 있을 때는 아무 표시도 하지 않는다 — 평소 상태에 표식을 남기면
-// 정작 위로 올라가 있다는 신호가 묻힌다.
+// TailWindowScreen renders a preselected window of log lines and reports how many are below it.
+// At the bottom, it omits the indicator so it stands out when the user scrolls up.
 func TailWindowScreen(width int, title string, visible []string, below int, empty, status, help string) string {
 	body := strings.Join(visible, "\n")
 	if body == "" {
