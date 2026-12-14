@@ -9,7 +9,7 @@ import (
 	"github.com/charmbracelet/lipgloss"
 )
 
-// Use these glyphs consistently across screens.
+// Fixed status glyphs. Don't use any other emoji.
 const (
 	GlyphStep = "▶"
 	GlyphOK   = "✓"
@@ -168,7 +168,8 @@ func TextScreen(width int, title, body, status, help string) string {
 
 // TailScreen renders streaming tail-style lines, keeping only the last max lines.
 //
-// Deprecated: Use TailWindowScreen for scrollable logs that need to show the scroll position.
+// Deprecated: TailScreen cannot show the scroll position. Use TailWindowScreen
+// for scrollable logs.
 func TailScreen(width int, title string, lines []string, empty, status, help string, max int) string {
 	body := strings.Join(lines, "\n")
 	if body == "" {

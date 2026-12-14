@@ -29,8 +29,8 @@ func QuitCmd() Cmd {
 }
 
 func RunAltScreen(model Model) error {
-	// The alternate screen has no terminal scrollback, so the app uses wheel
-	// events to let users scroll through the log.
+	// The alternate screen has no terminal scrollback, so the app must
+	// provide its own. Enable wheel events for scrolling through the log.
 	_, err := tea.NewProgram(model, tea.WithAltScreen(), tea.WithMouseCellMotion()).Run()
 	return err
 }
